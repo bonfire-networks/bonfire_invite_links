@@ -8,7 +8,7 @@ defmodule Bonfire.Invite.Links.Web.Test do
 
       {:ok, someone} =
         fake_user!(some_account)
-        |> Bonfire.Me.Users.make_admin()
+        |> Bonfire.Me.Users.make_admin(skip_boundary_check: true)
 
       conn =
         conn(user: someone, account: some_account)
@@ -24,7 +24,7 @@ defmodule Bonfire.Invite.Links.Web.Test do
 
       {:ok, someone} =
         fake_user!(some_account)
-        |> Bonfire.Me.Users.make_admin()
+        |> Bonfire.Me.Users.make_admin(skip_boundary_check: true)
 
       conn =
         conn(user: someone, account: some_account)
@@ -43,7 +43,7 @@ defmodule Bonfire.Invite.Links.Web.Test do
 
       {:ok, someone} =
         fake_user!(some_account)
-        |> Bonfire.Me.Users.make_admin()
+        |> Bonfire.Me.Users.make_admin(skip_boundary_check: true)
 
       conn = conn(user: someone, account: some_account)
 
@@ -67,7 +67,7 @@ defmodule Bonfire.Invite.Links.Web.Test do
 
       {:ok, someone} =
         fake_user!(some_account)
-        |> Bonfire.Me.Users.make_admin()
+        |> Bonfire.Me.Users.make_admin(skip_boundary_check: true)
 
       conn = conn(user: someone, account: some_account)
 
@@ -101,7 +101,7 @@ defmodule Bonfire.Invite.Links.Web.Test do
 
         {:ok, someone} =
           fake_user!(some_account)
-          |> Bonfire.Me.Users.make_admin()
+          |> Bonfire.Me.Users.make_admin(skip_boundary_check: true)
 
         conn(user: someone, account: some_account)
         |> visit("/settings/instance/invites")

@@ -7,7 +7,7 @@ defmodule Bonfire.Invite.Links.Test do
 
     {:ok, someone} =
       fake_user!(some_account)
-      |> Bonfire.Me.Users.make_admin()
+      |> Bonfire.Me.Users.make_admin(skip_boundary_check: true)
 
     # conn = conn(user: someone, account: some_account)
 
@@ -26,7 +26,7 @@ defmodule Bonfire.Invite.Links.Test do
 
     {:ok, someone} =
       fake_user!(some_account)
-      |> Bonfire.Me.Users.make_admin()
+      |> Bonfire.Me.Users.make_admin(skip_boundary_check: true)
 
     # conn = conn(user: someone, account: some_account)
 
@@ -37,7 +37,7 @@ defmodule Bonfire.Invite.Links.Test do
       })
 
     assert %{edges: [_]} = Bonfire.Invite.Links.list_paginated([], current_user: someone)
-    assert {:ok, _} = Bonfire.Invite.Links.delete(invite)
+    assert {:ok, _} = Bonfire.Invite.Links.delete(invite, current_user: someone)
     assert %{edges: []} = Bonfire.Invite.Links.list_paginated([], current_user: someone)
 
     {:ok, invite} =
@@ -56,7 +56,7 @@ defmodule Bonfire.Invite.Links.Test do
 
     {:ok, someone} =
       fake_user!(some_account)
-      |> Bonfire.Me.Users.make_admin()
+      |> Bonfire.Me.Users.make_admin(skip_boundary_check: true)
 
     # conn = conn(user: someone, account: some_account)
 
@@ -81,7 +81,7 @@ defmodule Bonfire.Invite.Links.Test do
 
     {:ok, someone} =
       fake_user!(some_account)
-      |> Bonfire.Me.Users.make_admin()
+      |> Bonfire.Me.Users.make_admin(skip_boundary_check: true)
 
     # conn = conn(user: someone, account: some_account)
 
@@ -99,7 +99,7 @@ defmodule Bonfire.Invite.Links.Test do
 
     {:ok, someone} =
       fake_user!(some_account)
-      |> Bonfire.Me.Users.make_admin()
+      |> Bonfire.Me.Users.make_admin(skip_boundary_check: true)
 
     # conn = conn(user: someone, account: some_account)
 
@@ -117,7 +117,7 @@ defmodule Bonfire.Invite.Links.Test do
 
     {:ok, someone} =
       fake_user!(some_account)
-      |> Bonfire.Me.Users.make_admin()
+      |> Bonfire.Me.Users.make_admin(skip_boundary_check: true)
 
     # conn = conn(user: someone, account: some_account)
 
@@ -175,7 +175,7 @@ defmodule Bonfire.Invite.Links.Test do
 
     {:ok, someone} =
       fake_user!(some_account)
-      |> Bonfire.Me.Users.make_admin()
+      |> Bonfire.Me.Users.make_admin(skip_boundary_check: true)
 
     # conn = conn(user: someone, account: some_account)
 
@@ -194,7 +194,7 @@ defmodule Bonfire.Invite.Links.Test do
 
     {:ok, someone} =
       fake_user!(some_account)
-      |> Bonfire.Me.Users.make_admin()
+      |> Bonfire.Me.Users.make_admin(skip_boundary_check: true)
 
     # conn = conn(user: someone, account: some_account)
 
@@ -216,7 +216,7 @@ defmodule Bonfire.Invite.Links.Test do
 
     {:ok, someone} =
       fake_user!(some_account)
-      |> Bonfire.Me.Users.make_admin()
+      |> Bonfire.Me.Users.make_admin(skip_boundary_check: true)
 
     # conn = conn(user: someone, account: some_account)
 
@@ -240,7 +240,7 @@ defmodule Bonfire.Invite.Links.Test do
 
     {:ok, someone} =
       fake_user!(some_account)
-      |> Bonfire.Me.Users.make_admin()
+      |> Bonfire.Me.Users.make_admin(skip_boundary_check: true)
 
     # conn = conn(user: someone, account: some_account)
 

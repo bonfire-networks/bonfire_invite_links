@@ -6,7 +6,22 @@ defmodule Bonfire.Invite.Links do
   use Bonfire.Common.Utils
   use Arrows
 
-  def create(_user, attrs) do
+  @doc "Creates an invite link. Only a user with the `:invite` verb on the instance can, whatever the signup mode, unless `skip_boundary_check: true`."
+  def create(user, attrs, opts \\ []) do
+    if skip_check?(opts) or may_invite?(user) do
+      do_create(attrs)
+    else
+      {:error, :not_permitted}
+    end
+  end
+
+  defp skip_check?(opts), do: opts[:skip_boundary_check] == true
+
+  defp may_invite?(nil), do: false
+
+  defp may_invite?(user), do: Bonfire.Boundaries.can?(user, :invite, :instance)
+
+  defp do_create(attrs) do
     repo().transact_with(fn ->
       with {:ok, invite} <- repo().insert(InviteLink.changeset(attrs)) do
         {:ok, invite}
@@ -47,10 +62,15 @@ defmodule Bonfire.Invite.Links do
     if is_uid?(id), do: one([id: id], opts)
   end
 
+  @doc "Lists a page of invite links, for a user who may invite (or with `skip_boundary_check: true`)."
   def list_paginated(filters, opts \\ []) do
-    query(filters, opts)
-    # return a page of items (reverse chronological) + pagination metadata
-    |> repo().many_paginated(opts[:paginate])
+    if skip_check?(opts) or may_invite?(current_user(opts)) do
+      query(filters, opts)
+      # return a page of items (reverse chronological) + pagination metadata
+      |> repo().many_paginated(opts[:paginate])
+    else
+      {:error, :not_permitted}
+    end
   end
 
   def redeemable?(%InviteLink{} = invite) do
@@ -88,8 +108,13 @@ defmodule Bonfire.Invite.Links do
 
   def delete(invite, opts \\ [])
 
-  def delete(%InviteLink{} = invite, _opts) do
-    Bonfire.Common.Repo.Delete.hard_delete(invite)
+  @doc "Deletes an invite link. Only an instance admin can (invites have no owner), unless `skip_boundary_check: true`."
+  def delete(%InviteLink{} = invite, opts) do
+    if skip_check?(opts) or Bonfire.Me.Accounts.is_admin?(current_user(opts)) do
+      Bonfire.Common.Repo.Delete.hard_delete(invite)
+    else
+      {:error, :not_permitted}
+    end
   end
 
   def delete(id, opts) when is_binary(id) do

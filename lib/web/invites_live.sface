@@ -1,6 +1,5 @@
 <div id="bonfire_invites" class="">
-  {#if !Config.get(:invite_only, true) or
-      can?(@__context__, :invite, :instance)}
+  {#if can?(@__context__, :invite, :instance)}
     <div class="">
       <Form
         for={%{}}
