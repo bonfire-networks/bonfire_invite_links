@@ -33,11 +33,15 @@ defmodule Bonfire.Invite.Links do
     if !redeemable?(invite),
       do: raise(l("Sorry, this invite is no longer valid."))
 
-    from(r in InviteLink,
-      update: [inc: [max_uses: -1]],
-      where: r.id == ^invite.id
-    )
-    |> repo().update_all([])
+    # the use is taken in the update itself, so two redemptions racing for the last use can't both get it
+    case from(r in InviteLink,
+           update: [inc: [max_uses: -1]],
+           where: r.id == ^invite.id and (is_nil(r.max_uses) or r.max_uses > 0)
+         )
+         |> repo().update_all([]) do
+      {0, _} -> raise(l("Sorry, this invite is no longer valid."))
+      result -> result
+    end
   end
 
   def redeem(invite_id) when is_binary(invite_id) do
