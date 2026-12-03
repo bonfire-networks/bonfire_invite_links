@@ -21,6 +21,22 @@ defmodule Bonfire.Invite.Links.Test do
     assert invite.max_days_valid == 2
   end
 
+  test "can not create an invite when boundaries are disabled" do
+    some_account = fake_account!()
+
+    {:ok, someone} =
+      fake_user!(some_account)
+      |> Bonfire.Me.Users.make_admin(skip_boundary_check: true)
+
+    Process.put([:bonfire_boundaries, Bonfire.Boundaries, :modularity], :disabled)
+
+    assert {:error, :not_permitted} =
+             Bonfire.Invite.Links.create(someone, %{
+               "max_uses" => 1,
+               "max_days_valid" => 2
+             })
+  end
+
   test "can delete an invite" do
     some_account = fake_account!()
 

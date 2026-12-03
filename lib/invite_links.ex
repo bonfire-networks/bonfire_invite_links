@@ -19,7 +19,11 @@ defmodule Bonfire.Invite.Links do
 
   defp may_invite?(nil), do: false
 
-  defp may_invite?(user), do: Bonfire.Boundaries.can?(user, :invite, :instance)
+  # without boundaries nobody may invite
+  defp may_invite?(user) do
+    boundaries = maybe_module(Bonfire.Boundaries)
+    not is_nil(boundaries) and boundaries.can?(user, :invite, :instance) == true
+  end
 
   defp do_create(attrs) do
     repo().transact_with(fn ->
