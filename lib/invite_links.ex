@@ -114,7 +114,9 @@ defmodule Bonfire.Invite.Links do
 
   @doc "Deletes an invite link. Only an instance admin can (invites have no owner), unless `skip_boundary_check: true`."
   def delete(%InviteLink{} = invite, opts) do
-    if skip_check?(opts) or Bonfire.Me.Accounts.is_admin!(current_user(opts)) do
+    accounts = maybe_module(Bonfire.Me.Accounts)
+
+    if skip_check?(opts) or (accounts && accounts.is_admin!(current_user(opts))) do
       Bonfire.Common.Repo.Delete.hard_delete(invite)
     else
       {:error, :not_permitted}
