@@ -2,6 +2,8 @@ defmodule Bonfire.Invite.Links.Web.InvitesLive do
   use Bonfire.UI.Common.Web, :stateful_component
   import Bonfire.Invite.Links
 
+  Settings.declare_instance_tab(:invites, access: [edit: :invite])
+
   prop invites, :list, default: []
 
   def update(_assigns, socket) do
