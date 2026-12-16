@@ -1,5 +1,14 @@
 defmodule Bonfire.Invite.Links.Web.InvitesLive do
   use Bonfire.UI.Common.Web, :stateful_component
+
+  Bonfire.Common.Settings.declare_settings_category(:members_invites,
+    name: l("Invites"),
+    parent: :members_section,
+    link: "/settings/instance/invites",
+    scopes: [:instance],
+    order: 2,
+    access: [edit: :invite]
+  )
   import Bonfire.Invite.Links
 
   Settings.declare_instance_tab(:invites, access: [edit: :invite])
