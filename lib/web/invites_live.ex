@@ -9,6 +9,7 @@ defmodule Bonfire.Invite.Links.Web.InvitesLive do
     order: 2,
     access: [edit: :invite]
   )
+
   import Bonfire.Invite.Links
 
   Settings.declare_instance_tab(:invites, access: [edit: :invite])
